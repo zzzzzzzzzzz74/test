@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aureum - Accueil</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("TON_PUBLIC_KEY");
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #ffffff; 
+            color: #111; 
+        }
+
+        .logo-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 16.92px;
+            letter-spacing: -0.02em;
+            color: #000;
+            margin-top: 5px;
+        }
+
+        .logogram {
+            width: 24px;
+            height: 21px;
+            flex: none;
+            order: 0;
+            flex-grow: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-action {
+            margin-top: 2px;
+        }
+
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-width: 160px;
+            padding: 8px 0;
+            z-index: 50;
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-item {
+            display: block;
+            padding: 10px 16px;
+            color: #000;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .dropdown-item:hover { background: #f3f4f6; }
+        .dropdown-item:first-child { border-radius: 8px 8px 0 0; }
+        .dropdown-item:last-child { border-radius: 0 0 8px 8px; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 520px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            scrollbar-width: none;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        .modal-content::-webkit-scrollbar { display: none; }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #111;
+        }
+        .checkbox-group {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+        }
+        .checkbox-group label {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            font-weight: 400 !important;
+            font-size: 14px !important;
+            cursor: pointer !important;
+            margin-bottom: 0 !important;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px !important;
+            height: 18px !important;
+            margin: 0 !important;
+            cursor: pointer;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-submit {
+            width: 100%;
+            background: #000;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .form-submit:hover { background: #333; }
+        .modal-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .nav-link { color: #000; font-size: 14px; transition: color 0.2s; }
+        .nav-link.active { color: #000; font-weight: 600; }
+
+        .contact-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .contact-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            color: inherit;
+        }
+        .contact-option:hover { background: #f9fafb; }
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .contact-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .hero-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #000;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .hero-cta:hover { background: #333; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            padding: 60px 0;
+        }
+        .feature-card {
+            padding: 32px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .feature-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .cta-section {
+            background: #000;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cta-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .cta-subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 32px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .cta-button:hover { background: #f3f4f6; }
+
+        footer {
+            background: #f9fafb;
+            padding: 60px 0 40px;
+            margin-top: auto;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand p {
+            font-size: 14px;
+            color: #666;
+            margin-top: 12px;
+            max-width: 300px;
+        }
+        .footer-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: #000; }
+        .footer-bottom {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-copyright {
+            font-size: 12px;
+            color: #666;
+        }
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+        .footer-social a {
+            color: #666;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+        .footer-social a:hover { color: #000; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="flex justify-between items-center px-12 py-8 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2">
+            <div class="logogram">
+                <svg width="24" height="21" viewBox="0 0 24 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21.0499 2.33172e-08L23.6857 4.54943L21.0499 9.09886H15.7784L13.1426 4.54943L15.7784 0L21.0499 2.33172e-08Z" fill="black"/>
+                    <path d="M7.90734 2.33172e-08L17.0784 15.8147L14.4426 20.3641H9.17107L0 4.54943L2.63578 0L7.90734 2.33172e-08Z" fill="black"/>
+                </svg>
+            </div>
+            <span class="logo-text">Aureum</span>
+        </div>
+        
+        <nav class="hidden md:flex gap-8">
+            <a href="accueil.html" class="nav-link active">Accueil</a>
+            <a href="avantages.html" class="nav-link">Avantages</a>
+            <div class="dropdown">
+                <a href="#" class="nav-link">Services ▾</a>
+                <div class="dropdown-menu">
+                    <a href="maintenance.html" class="dropdown-item">Maintenance</a>
+                    <a href="siteweb.html" class="dropdown-item">Site web</a>
+                    <a href="referencement.html" class="dropdown-item">Référencement</a>
+                </div>
+            </div>
+            <a href="blog.html" class="nav-link">Blog</a>
+        </nav>
+
+        <button class="btn-action" onclick="openModal()">
+            <svg width="113" height="32" viewBox="0 0 113 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g filter="url(#filter0_i_7935_1415)">
+                    <rect width="112.302" height="31.5348" rx="3.3837" fill="black"/>
+                    <rect x="0.422963" y="0.422963" width="111.456" height="30.6889" rx="2.96074" stroke="url(#paint0_linear_7935_1415)" stroke-width="0.845926"/>
+                    <path d="M11.0971 19.7674V11.1543H14.1672C14.8373 11.1543 15.3925 11.2763 15.8326 11.5202C16.2728 11.7642 16.6023 12.0978 16.821 12.5212C17.0396 12.9417 17.149 13.4156 17.149 13.9427C17.149 14.4726 17.0382 14.9492 16.8168 15.3726C16.5981 15.7931 16.2672 16.1268 15.8242 16.3735C15.384 16.6174 14.8303 16.7394 14.163 16.7394H12.0518V15.6375H14.0453C14.4686 15.6375 14.8121 15.5646 15.0756 15.4188C15.3392 15.2702 15.5326 15.0684 15.656 14.8132C15.7794 14.5581 15.8411 14.2679 15.8411 13.9427C15.8411 13.6174 15.7794 13.3286 15.656 13.0763C15.5326 12.824 15.3378 12.6263 15.0714 12.4833C14.8079 12.3403 14.4602 12.2688 14.0284 12.2688H12.3967V19.7674H11.0971Z" fill="white"/>
+                </g>
+                <defs>
+                    <filter id="filter0_i_7935_1415" x="0" y="0" width="112.302" height="39.9941" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                        <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                        <feOffset dy="8.45926"/>
+                        <feGaussianBlur stdDeviation="5.07556"/>
+                        <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+                        <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.26 0"/>
+                        <feBlend mode="normal" in2="shape" result="effect1_innerShadow_7935_1415"/>
+                    </filter>
+                    <linearGradient id="paint0_linear_7935_1415" x1="56.1511" y1="0" x2="56.1511" y2="31.5348" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="white" stop-opacity="0.2"/>
+                        <stop offset="1" stop-color="white" stop-opacity="0.07"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="max-w-7xl mx-auto px-12">
+            <h1 class="hero-title">
+                Transformez votre présence en ligne
+            </h1>
+            <p class="hero-subtitle">
+                Nous créons des sites web performants et optimisons votre référencement pour maximiser votre visibilité et vos conversions.
+            </p>
+            <a href="#" class="hero-cta" onclick="openModal()">
+                Démarrer votre projet
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="max-w-7xl mx-auto px-12">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <h3 class="feature-title">Sites Web Sur Mesure</h3>
+                <p class="feature-desc">Des solutions personnalisées adaptées à vos besoins spécifiques et à votre image de marque.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-search"></i>
+                </div>
+                <h3 class="feature-title">Référencement SEO</h3>
+                <p class="feature-desc">Optimisation pour les moteurs de recherche afin d'attirer plus de visiteurs qualifiés.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-wrench"></i>
+                </div>
+                <h3 class="feature-title">Maintenance</h3>
+                <p class="feature-desc">Support technique et mises à jour régulières pour assurer la pérennité de votre site.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="max-w-7xl mx-auto px-12">
+            <h2 class="cta-title">Prêt à transformer votre activité ?</h2>
+            <p class="cta-subtitle">Contactez-nous pour une consultation gratuite</p>
+            <a href="#" class="cta-button" onclick="openModal()">
+                Demander un devis
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="flex items-center gap-2">
+                        <div class="logogram">
+                            <svg width="24" height="21" viewBox="0 0 24 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21.0499 2.33172e-08L23.6857 4.54943L21.0499 9.09886H15.7784L13.1426 4.54943L15.7784 0L21.0499 2.33172e-08Z" fill="black"/>
+                                <path d="M7.90734 2.33172e-08L17.0784 15.8147L14.4426 20.3641H9.17107L0 4.54943L2.63578 0L7.90734 2.33172e-08Z" fill="black"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Aureum</span>
+                    </div>
+                    <p>Agence web spécialisée dans la création de sites performants et le référencement SEO.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <div class="footer-links">
+                        <a href="siteweb.html">Création de sites</a>
+                        <a href="referencement.html">Référencement</a>
+                        <a href="maintenance.html">Maintenance</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Entreprise</h4>
+                    <div class="footer-links">
+                        <a href="#">À propos</a>
+                        <a href="#">Contact</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Légal</h4>
+                    <div class="footer-links">
+                        <a href="#">Mentions légales</a>
+                        <a href="#">Confidentialité</a>
+                        <a href="#">CGV</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2026 Aureum. Tous droits réservés.</span>
+                <div class="footer-social">
+                    <a href="https://instagram.com/aureumstudio.officiel" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Contact -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">Contactez un expert</h2>
+            <p style="font-size: 14px; color: #666; margin-bottom: 24px;">
+                Une réponse sous 12h garantie
+            </p>
+            
+            <div class="contact-options">
+                <a href="https://instagram.com/aureumstudio.officiel" target="_blank" class="contact-option">
+                    <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-title">Instagram</span>
+                        <span class="contact-desc">Envoyer un message direct</span>
+                    </div>
+                </a>
+                
+                <div class="contact-option" onclick="showWhatsAppForm()">
+                    <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-title">WhatsApp</span>
+                        <span class="contact-desc">Laisser votre numéro</span>
+                    </div>
+                </div>
+                
+                <a href="mailto:contact@aureumstudio@aol.com" class="contact-option">
+                    <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-title">Email</span>
+                        <span class="contact-desc">Envoyer un mail</span>
+                    </div>
+                </a>
+                
+                <div class="contact-option" onclick="showContactForm()">
+                    <div class="contact-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-title">Formulaire</span>
+                        <span class="contact-desc">Décrire votre projet</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="whatsappForm" style="display: none;">
+                <div class="form-group">
+                    <label>Votre numéro WhatsApp</label>
+                    <input type="tel" id="whatsappNumber" placeholder="+33 6 12 34 56 78">
+                </div>
+                <div class="form-group">
+                    <label>Message (optionnel)</label>
+                    <textarea id="whatsappMessage" placeholder="Bonjour, je souhaite être contacté sur WhatsApp..."></textarea>
+                </div>
+                <button type="button" class="form-submit" onclick="sendViaWhatsApp()">Envoyer</button>
+                <button type="button" style="background:none;border:none;color:#666;margin-top:8px;cursor:pointer;" onclick="showContactOptions()">Retour</button>
+            </div>
+            
+            <div id="contactForm" style="display: none;">
+                <form onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required placeholder="john@exemple.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" required placeholder="Décrivez votre projet..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Services souhaités</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="service" value="siteweb"> Site web</label>
+                            <label><input type="checkbox" name="service" value="referencement"> Référencement SEO</label>
+                            <label><input type="checkbox" name="service" value="maintenance"> Maintenance</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit">Envoyer</button>
+                    <button type="button" style="background:none;border:none;color:#666;margin-top:8px;cursor:pointer;" onclick="showContactOptions()">Retour</button>
+                </form>
+            </div>
+            
+            <p class="modal-note">Envoi via EmailJS - Configuration requise</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('contactModal').classList.add('active');
+            showContactOptions();
+        }
+        
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('active');
+        }
+        
+        function showContactOptions() {
+            document.getElementById('contactModal').querySelector('.contact-options').style.display = 'flex';
+            document.getElementById('whatsappForm').style.display = 'none';
+            document.getElementById('contactForm').style.display = 'none';
+        }
+        
+        function showWhatsAppForm() {
+            document.getElementById('contactModal').querySelector('.contact-options').style.display = 'none';
+            document.getElementById('whatsappForm').style.display = 'block';
+            document.getElementById('contactForm').style.display = 'none';
+        }
+        
+        function showContactForm() {
+            document.getElementById('contactModal').querySelector('.contact-options').style.display = 'none';
+            document.getElementById('whatsappForm').style.display = 'none';
+            document.getElementById('contactForm').style.display = 'block';
+        }
+        
+        function sendViaWhatsApp() {
+            const phone = document.getElementById('whatsappNumber').value;
+            const message = document.getElementById('whatsappMessage').value;
+            if (phone) {
+                const waMessage = encodeURIComponent(message || 'Bonjour, je souhaite être contacté sur WhatsApp.');
+                window.open(`https://wa.me/33${phone.replace(/\D/g, '')}?text=${waMessage}`, '_blank');
+                closeModal();
+            }
+        }
+        
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Formulaire envoyé ! (Configuration EmailJS requise)');
+            closeModal();
+        }
+        
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>
